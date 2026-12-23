@@ -16,9 +16,12 @@ nav a:hover{background:#fff}nav .marque{padding:0;margin-inline-end:auto}nav .ma
 .mots a{pointer-events:auto}
 .hero{direction:ltr}
 h1{line-height:1.12;font-weight:800;margin-bottom:14px}
-h1 span,.pre h2 span{display:block;width:fit-content;text-shadow:7.0px 0.0px 0 #fff,6.7px 2.2px 0 #fff,5.7px 4.1px 0 #fff,4.1px 5.7px 0 #fff,2.2px 6.7px 0 #fff,0.0px 7.0px 0 #fff,-2.2px 6.7px 0 #fff,-4.1px 5.7px 0 #fff,-5.7px 4.1px 0 #fff,-6.7px 2.2px 0 #fff,-7.0px 0.0px 0 #fff,-6.7px -2.2px 0 #fff,-5.7px -4.1px 0 #fff,-4.1px -5.7px 0 #fff,-2.2px -6.7px 0 #fff,-0.0px -7.0px 0 #fff,2.2px -6.7px 0 #fff,4.1px -5.7px 0 #fff,5.7px -4.1px 0 #fff,6.7px -2.2px 0 #fff}
+h1 span,.pre h2 span{position:relative;isolation:isolate;display:block;width:fit-content;text-shadow:7.0px 0.0px 0 #fff,6.7px 2.2px 0 #fff,5.7px 4.1px 0 #fff,4.1px 5.7px 0 #fff,2.2px 6.7px 0 #fff,0.0px 7.0px 0 #fff,-2.2px 6.7px 0 #fff,-4.1px 5.7px 0 #fff,-5.7px 4.1px 0 #fff,-6.7px 2.2px 0 #fff,-7.0px 0.0px 0 #fff,-6.7px -2.2px 0 #fff,-5.7px -4.1px 0 #fff,-4.1px -5.7px 0 #fff,-2.2px -6.7px 0 #fff,-0.0px -7.0px 0 #fff,2.2px -6.7px 0 #fff,4.1px -5.7px 0 #fff,5.7px -4.1px 0 #fff,6.7px -2.2px 0 #fff}
 h1 span:first-child{color:var(--rouge);font-size:clamp(46px,6vw,88px);line-height:1.35}
 h1 span:last-child{color:var(--violet);font-size:clamp(40px,5.2vw,74px)}
+/* les deux points du ي ne touchent pas le ز ; le contour blanc est une copie placée dessous */
+:lang(ar) i{font-style:normal;margin-inline-start:.075em}h1 i{margin-inline-start:.13em!important}
+h1 span:first-child{text-shadow:none}h1 b{font-weight:inherit}h1 b:first-child{position:absolute;inset:0;z-index:-1;white-space:nowrap;user-select:none;text-shadow:7.0px 0.0px 0 #fff,6.7px 2.2px 0 #fff,5.7px 4.1px 0 #fff,4.1px 5.7px 0 #fff,2.2px 6.7px 0 #fff,0.0px 7.0px 0 #fff,-2.2px 6.7px 0 #fff,-4.1px 5.7px 0 #fff,-5.7px 4.1px 0 #fff,-6.7px 2.2px 0 #fff,-7.0px 0.0px 0 #fff,-6.7px -2.2px 0 #fff,-5.7px -4.1px 0 #fff,-4.1px -5.7px 0 #fff,-2.2px -6.7px 0 #fff,-0.0px -7.0px 0 #fff,2.2px -6.7px 0 #fff,4.1px -5.7px 0 #fff,5.7px -4.1px 0 #fff,6.7px -2.2px 0 #fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-block;color:#fff;font-weight:800;font-size:19px;line-height:1.2;text-decoration:none;padding:15px 26px;border-radius:99px;box-shadow:0 6px 0 rgba(42,29,78,.28);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(42,29,78,.28)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(42,29,78,.28)}
