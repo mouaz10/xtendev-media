@@ -53,10 +53,15 @@ const FONCE=['#d42343','#b85300','#8a6300','#2a7f2c','#0b7a70','#2260c8','#7439c
 $('#amis').innerHTML=AMIS.map((a,i)=>`<button type="button" style="--c:${FONCE[i]}"><canvas width="340" height="300" aria-hidden="true"></canvas><b>${i+1}</b><span lang="ar" dir="rtl">${a[0]} · ${a[2]}</span><span>${a[1]} · ${a[3]}</span></button>`).join('');
 const fc=[...document.querySelectorAll('#amis button')].map((b,i)=>{const o={i,c:b.firstChild.getContext('2d'),t:-9,vu:false};b.addEventListener('click',()=>{o.t=now();note(GAMME[i],.55);if(calm)ami(o,now()+.2)});return o});
 function ami(o,t){const[,,,,ht,lw,dx=0]=AMIS[o.i],s=Math.min(235/ht,290/lw),u=since(t,o.t,1),j=S(u*2*PI)**2*(1-u*.4);g=o.c;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,340,300);friend(o.i,170+dx*s,284,s,{t,by:-34/s*j-5*hop(t+o.i*.17),sq:1+.03*C(beat(t+o.i*.17)*2*PI),m:{o:u<1?.8:.15,w:.4},happy:u<1&&u>0,look:[0,0],blink:(t+o.i*.7)%4<.13?1:0,fly:u<1})}
+// ---- Tiko et ses cartes de mots, pour les parents
+const mc=$('#mots').getContext('2d'),CARTES=[['blue','#2260c8'],['أَرْنَب','#d42343'],['orange','#b85300'],['سَمَكَة','#0b7a70']];
+function cartes(t){g=mc;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1000,560);const o={t,up:[1,1,1,1,0,0,0,0],by:-6*hop(t),m:{o:.25+.25*S(t*4),w:.4},brow:.5,look:[.5*S(t*.8),-.3],blink:t%3.9<.13?1:0};tiko8(500,535,.88,o);
+ CARTES.forEach(([m,c],i)=>{const[x,y]=tikoHand(500,535,.88,o,i);g.save();g.translate(x+(i%2?-52:52),y-20);g.rotate((i%2?-1:1)*(.07+.03*S(t*1.6+i)));g.fillStyle='rgba(42,29,78,.2)';g.beginPath();g.roundRect(-108,-46,216,104,22);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-108,-54,216,104,22);g.fill();g.font='800 56px B';g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(m,0,0);g.restore()})}
 // ---- boucle : arrêtée hors de l'écran
-let amisVus=false,raf=0;const tour=()=>{raf=0;if(document.hidden)return;const t=now();if(seen)draw(t);if(amisVus)for(const o of fc)ami(o,t);if((seen||amisVus)&&!calm)raf=requestAnimationFrame(tour)},go=()=>{if(!raf)raf=requestAnimationFrame(tour)};
+let motsVus=false,amisVus=false,raf=0;const tour=()=>{raf=0;if(document.hidden)return;const t=now();if(seen)draw(t);if(amisVus)for(const o of fc)ami(o,t);if(motsVus)cartes(t);if((seen||amisVus||motsVus)&&!calm)raf=requestAnimationFrame(tour)},go=()=>{if(!raf)raf=requestAnimationFrame(tour)};
 new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;go()}).observe(cv);
 new IntersectionObserver(e=>{amisVus=e.at(-1).isIntersecting;go()}).observe($('#amis'));
+new IntersectionObserver(e=>{motsVus=e.at(-1).isIntersecting;go()}).observe($('#mots'));
 document.addEventListener('visibilitychange',go);
 new ResizeObserver(()=>{place();draw(now())}).observe(cv);
 place();draw(now());document.fonts.load('800 40px B','1').then(()=>{place();go()});
