@@ -1,5 +1,6 @@
 // Scène d'accueil et jeu des dix amis. Aucun suivi, aucun stockage, aucun appel à un autre site.
 {
+const LG=document.body.dataset.langue||'',AR=LG==='ar';
 const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now=()=>performance.now()/1000,since=(t,a,d)=>cl((t-a)/d);
 // ---- petits sons, seulement quand on touche
@@ -13,6 +14,7 @@ function place(){
  const r=cv.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,w>900?1.5:2);
  cv.width=fond.width=w*dpr;cv.height=fond.height=h*dpr;
  if(w<1000){const bas=$('.hero .mots').getBoundingClientRect().bottom-r.top,s=Math.min(w*.93/1090,(h-bas-46)/860);L={s,x:w*.5,y:h-44,zx:w*.12,zy:h-10,zs:s*.68,mer:h-44-250*s,am:[[0,w*.86,h-10,s*.62]]}}
+ else if(AR){const s=Math.min(w*.52/1090,(h*.93-84)/860);L={s,x:w*.31,y:h*.91,zx:w*.6,zy:h*.955,zs:s*.8,zf:1,mer:h*.91-215*s,am:[[0,w*.1,h*.965,s*.62],[1,w*.045,h*.95,s*.62]]}}
  else{const s=Math.min(w*.52/1090,(h*.93-84)/860);L={s,x:w*.69,y:h*.91,zx:w*.4,zy:h*.955,zs:s*.8,mer:h*.91-215*s,am:[[0,w*.9,h*.965,s*.62],[1,w*.955,h*.95,s*.62]]}}
  // décor fixe, dessiné une seule fois
  g=fond.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
@@ -34,7 +36,7 @@ function draw(t){
  tiko8(L.x,L.y,L.s,T);
  const z=S(since(t,zsaut,.8)*PI);
  for(const[i,x,y,s]of L.am)friend(i,x,y,s,{t,by:-40*hop(t+i*.3),look,blink:(t+i)%4<.13?1:0,m:{o:.3+.3*S(t*4+i),w:.3}});
- ziwziw(L.zx,L.zy,L.zs,{t,by:-90*z-12*hop(t),look:[look[0],look[1]],m:{o:.35+.4*S(t*5.2+1)*S(t*1.3),w:.2},wing:.2+.15*hop(t),w1:z,hat:120*z,hatr:.25*z,head:.05*sw(t),blink:(t+1.4)%4.3<.14?1:0});
+ ziwziw(L.zx,L.zy,L.zs,{t,flip:L.zf,by:-90*z-12*hop(t),look:[L.zf?-look[0]:look[0],look[1]],m:{o:.35+.4*S(t*5.2+1)*S(t*1.3),w:.2},wing:.2+.15*hop(t),w1:z,hat:120*z,hatr:.25*z,head:.05*sw(t),blink:(t+1.4)%4.3<.14?1:0});
  bits=bits.filter(b=>t-b.t<1.1);for(const b of bits){const u=t-b.t,q=1-u/1.1;g.save();g.translate(b.x+b.vx*u,b.y+b.vy*u+340*u*u);g.rotate(b.r+u*7);g.globalAlpha=q;g.fillStyle=b.c;g.fillRect(-b.k,-b.k*.6,b.k*2,b.k*1.2);g.restore()}
 }
 const eclat=(x,y,t,c)=>{for(let i=0;i<16;i++){const a=i/16*2*PI,v=110+rnd(i+t)*150;bits.push({x,y,t,vx:C(a)*v,vy:S(a)*v-70,r:a,k:3+rnd(i*3)*5,c:i%3?c:'#fff'})}};
@@ -50,11 +52,11 @@ addEventListener('pointermove',e=>{const[x,y]=pos(e),dx=x-L.x,dy=y-(L.y-200*L.s)
 // ---- les dix amis
 const AMIS=[['وَاحِد','One','أَرْنَب','rabbit',350,200],['اِثْنَان','Two','قِطَّة','cat',315,230],['ثَلَاثَة','Three','جَمَل','camel',490,430,-55],['أَرْبَعَة','Four','سُلَحْفَاة','turtle',225,360,-42],['خَمْسَة','Five','عُصْفُور','bird',195,220],['سِتَّة','Six','سَمَكَة','fish',185,250,20],['سَبْعَة','Seven','نَحْلَة','bee',235,190],['ثَمَانِيَة','Eight','خَرُوف','sheep',320,260],['تِسْعَة','Nine','فِيل','elephant',440,500],['عَشَرَة','Ten','نَمْلَة','ant',210,270,15]];
 const FONCE=['#d42343','#b85300','#8a6300','#2a7f2c','#0b7a70','#2260c8','#7439c9','#cc2874','#4d7a08','#8f5a00'];
-$('#amis').innerHTML=AMIS.map((a,i)=>`<button type="button" style="--c:${FONCE[i]}"><canvas width="340" height="300" aria-hidden="true"></canvas><b>${i+1}</b><span lang="ar" dir="rtl">${a[0]} · ${a[2]}</span><span>${a[1]} · ${a[3]}</span></button>`).join('');
+$('#amis').innerHTML=AMIS.map((a,i)=>`<button type="button" style="--c:${FONCE[i]}"><canvas width="340" height="300" aria-hidden="true"></canvas><b>${i+1}</b>${LG==='en'?'':`<span lang="ar" dir="rtl">${a[0]} · ${a[2]}</span>`}${AR?'':`<span lang="en">${a[1]} · ${a[3]}</span>`}</button>`).join('');
 const fc=[...document.querySelectorAll('#amis button')].map((b,i)=>{const o={i,c:b.firstChild.getContext('2d'),t:-9,vu:false};b.addEventListener('click',()=>{o.t=now();note(GAMME[i],.55);if(calm)ami(o,now()+.2)});return o});
 function ami(o,t){const[,,,,ht,lw,dx=0]=AMIS[o.i],s=Math.min(235/ht,290/lw),u=since(t,o.t,1),j=S(u*2*PI)**2*(1-u*.4);g=o.c;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,340,300);friend(o.i,170+dx*s,284,s,{t,by:-34/s*j-5*hop(t+o.i*.17),sq:1+.03*C(beat(t+o.i*.17)*2*PI),m:{o:u<1?.8:.15,w:.4},happy:u<1&&u>0,look:[0,0],blink:(t+o.i*.7)%4<.13?1:0,fly:u<1})}
 // ---- Tiko et ses cartes de mots, pour les parents
-const mc=$('#mots').getContext('2d'),CARTES=[['blue','#2260c8'],['أَرْنَب','#d42343'],['orange','#b85300'],['سَمَكَة','#0b7a70']];
+const mc=$('#mots').getContext('2d'),CARTES=AR?[['أَزْرَق','#2260c8'],['أَرْنَب','#d42343'],['لَيْمُون','#8a6300'],['سَمَكَة','#0b7a70']]:[['blue','#2260c8'],[LG?'rabbit':'أَرْنَب','#d42343'],['orange','#b85300'],[LG?'fish':'سَمَكَة','#0b7a70']];
 function cartes(t){g=mc;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1000,560);const o={t,up:[1,1,1,1,0,0,0,0],by:-6*hop(t),m:{o:.25+.25*S(t*4),w:.4},brow:.5,look:[.5*S(t*.8),-.3],blink:t%3.9<.13?1:0};tiko8(500,535,.88,o);
  CARTES.forEach(([m,c],i)=>{const[x,y]=tikoHand(500,535,.88,o,i);g.save();g.translate(x+(i%2?-52:52),y-20);g.rotate((i%2?-1:1)*(.07+.03*S(t*1.6+i)));g.fillStyle='rgba(42,29,78,.2)';g.beginPath();g.roundRect(-108,-46,216,104,22);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-108,-54,216,104,22);g.fill();g.font='800 56px B';g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(m,0,0);g.restore()})}
 // ---- boucle : arrêtée hors de l'écran
